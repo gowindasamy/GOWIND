@@ -141,6 +141,20 @@
       .project-panel { flex-direction: column; align-items: flex-start; padding: 25px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
+
+    .tool-controls { display: grid; gap: 10px; margin-top: 17px; }
+    .tool-controls input, .tool-controls select, .tool-controls textarea {
+      width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line);
+      border-radius: 10px; color: var(--text); background: #0a1220; font: inherit;
+    }
+    .tool-controls textarea { resize: vertical; }
+    .tool-button { width: 100%; cursor: pointer; font: inherit; }
+    .tool-output { display: block; min-height: 24px; color: var(--cyan); font-size: .9rem; overflow-wrap: anywhere; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+    .stats-grid div { padding: 12px 8px; border-radius: 12px; background: rgba(112,165,255,.08); text-align: center; }
+    .stats-grid strong, .stats-grid span { display: block; }
+    .stats-grid strong { font-size: 1.35rem; color: var(--cyan); }
+    .stats-grid span, .small-note { color: var(--muted); font-size: .78rem; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -156,6 +170,8 @@
         <a href="#home">Home</a>
         <a href="#services">Explore</a>
         <a href="#projects">Projects</a>
+        <a href="#tools">Tools</a>
+        <a href="#account">Account</a>
         <a href="#about">About</a>
         <a class="nav-cta" href="#contact">Get in touch ↗</a>
       </nav>
@@ -243,6 +259,95 @@
       </div>
     </section>
 
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Useful utilities</span>
+          <h2>Quick tools, right here.</h2>
+          <p>Small browser tools that work on this page. Your text stays in your browser.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">＋</div>
+            <h3>Quick Calculator</h3>
+            <p>Calculate two numbers with basic arithmetic.</p>
+            <div class="tool-controls">
+              <input id="calcA" type="number" inputmode="decimal" placeholder="First number" aria-label="First number">
+              <select id="calcOp" aria-label="Operation"><option value="+">Add (+)</option><option value="-">Subtract (−)</option><option value="*">Multiply (×)</option><option value="/">Divide (÷)</option></select>
+              <input id="calcB" type="number" inputmode="decimal" placeholder="Second number" aria-label="Second number">
+              <button class="button primary tool-button" id="calcRun" type="button">Calculate</button>
+              <output class="tool-output" id="calcResult" aria-live="polite">Result appears here.</output>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">¶</div>
+            <h3>Text Counter</h3>
+            <p>Count characters, words and lines in your text.</p>
+            <div class="tool-controls">
+              <textarea id="countText" rows="4" placeholder="Type or paste text here..." aria-label="Text to count"></textarea>
+              <output class="tool-output" id="countResult" aria-live="polite">0 characters · 0 words · 0 lines</output>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⇄</div>
+            <h3>Unit Converter</h3>
+            <p>Convert kilometres and miles in either direction.</p>
+            <div class="tool-controls">
+              <input id="distanceValue" type="number" inputmode="decimal" placeholder="Enter distance" aria-label="Distance value">
+              <select id="distanceMode" aria-label="Conversion direction"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option></select>
+              <button class="button primary tool-button" id="convertRun" type="button">Convert</button>
+              <output class="tool-output" id="convertResult" aria-live="polite">Converted value appears here.</output>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="account">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Account area</span>
+          <h2>Login & registration UI</h2>
+          <p>Account screens are prepared as a front-end preview. Secure account creation needs a backend and database before real passwords can be accepted.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">↪</div>
+            <h3>Login</h3>
+            <div class="tool-controls">
+              <input type="email" placeholder="Email address" aria-label="Login email" autocomplete="email">
+              <input type="password" placeholder="Password" aria-label="Login password" autocomplete="current-password">
+              <button class="button tool-button" type="button" id="loginPreview">Preview login</button>
+              <output class="tool-output" id="loginMessage" aria-live="polite">Demo only — no credentials are sent or stored.</output>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">＋</div>
+            <h3>Create account</h3>
+            <div class="tool-controls">
+              <input type="text" placeholder="Your name" aria-label="Your name" autocomplete="name">
+              <input type="email" placeholder="Email address" aria-label="Registration email" autocomplete="email">
+              <input type="password" placeholder="Create password" aria-label="Create password" autocomplete="new-password">
+              <button class="button tool-button" type="button" id="registerPreview">Preview registration</button>
+              <output class="tool-output" id="registerMessage" aria-live="polite">Demo only — no account is created.</output>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▦</div>
+            <h3>Admin dashboard preview</h3>
+            <p>A sample layout for future site management. These are placeholder figures, not live user or order data.</p>
+            <div class="stats-grid">
+              <div><strong>—</strong><span>Users</span></div>
+              <div><strong>—</strong><span>Projects</span></div>
+              <div><strong>—</strong><span>Reports</span></div>
+            </div>
+            <p class="small-note">Admin access will require server-side authentication and role checks before this can manage anything.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="about">
       <div class="container about-grid">
         <div class="section-heading">
@@ -290,7 +395,35 @@
         menuToggle.setAttribute("aria-label", "Toggle navigation");
       });
     });
+
     document.getElementById("year").textContent = new Date().getFullYear();
+    const byId = (id) => document.getElementById(id);
+    byId("calcRun").addEventListener("click", () => {
+      const a = Number(byId("calcA").value), b = Number(byId("calcB").value), op = byId("calcOp").value;
+      if (byId("calcA").value === "" || byId("calcB").value === "") { byId("calcResult").textContent = "Enter both numbers first."; return; }
+      if (op === "/" && b === 0) { byId("calcResult").textContent = "Cannot divide by zero."; return; }
+      const result = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : a / b;
+      byId("calcResult").textContent = "Result: " + result;
+    });
+    byId("countText").addEventListener("input", () => {
+      const value = byId("countText").value;
+      const words = value.trim() ? value.trim().split(/\\s+/).length : 0;
+      const lines = value.length ? value.split(/\\n/).length : 0;
+      byId("countResult").textContent = value.length + " characters · " + words + " words · " + lines + " lines";
+    });
+    byId("convertRun").addEventListener("click", () => {
+      const raw = byId("distanceValue").value;
+      if (raw === "") { byId("convertResult").textContent = "Enter a distance first."; return; }
+      const value = Number(raw), mode = byId("distanceMode").value;
+      const converted = mode === "km-mi" ? value * 0.621371 : value * 1.609344;
+      byId("convertResult").textContent = converted.toFixed(4) + (mode === "km-mi" ? " miles" : " km");
+    });
+    byId("loginPreview").addEventListener("click", () => {
+      byId("loginMessage").textContent = "Preview only. Connect a secure backend before enabling login.";
+    });
+    byId("registerPreview").addEventListener("click", () => {
+      byId("registerMessage").textContent = "Preview only. No account was created; backend setup is required.";
+    });
   </script>
 </body>
 </html>

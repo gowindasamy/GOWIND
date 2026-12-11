@@ -244,6 +244,8 @@
       background: #047857;
     }
 
+    .answer-feedback { margin-top: 10px; font-weight: 700; min-height: 1.5em; }
+    .option-btn:disabled { cursor: default; opacity: 1; }
     .quiz-card {
       background: var(--card-bg);
       border-radius: 12px;
@@ -997,4 +999,158 @@
           { q: "கழித்தலின் கீழ் பின்வரும் கணம் அடைவு பெறவில்லை", opt: ["$\\mathbb{R}$", "$\\mathbb{Z}$", "$\\mathbb{N}$", "$\\mathbb{Q}$"], ans: 3 },
           { q: "$\\mathbb{N}$-ன் மீது ஓர் ஈருறுப்புச் செயலி எது?", opt: ["கழித்தல்", "பெருக்கல்", "வகுத்தல்", "அனைத்தும்"], ans: 2 },
           { q: "$\\mathbb{R}$-ன் மீது எது ஈருறுப்புச் செயலி அல்ல?", opt: ["$a*b = \\min(a, b)$", "$a*b = \\max(a, b)$", "$a*b = a$", "$a*b = a^b$"], ans: 4 },
-          { q: "$a*b = \\frac{ab}{7}$ எதன் மீது ஈருறுப்புச் செயலி ஆகாது?", opt: ["$\\mathbb{Q}^+$", "$\\mathbb{Z}$", "$\\mathbb{R}$", "$\\mathbb{C}$"], ans: 2 },
+          { q: "$a*b = \\frac{ab}{7}$ எதன் மீது ஈருறுப்புச் செயலி ஆகாது?", opt: ["$\\mathbb{Q}^+$", "$\\mathbb{Z}$", "$\\mathbb{R}$", "$\\mathbb{C}$"], ans: 2 }
+        ]
+      }
+    };
+
+    let currentUnit = 1;
+    let student = { name: "", school: "", group: "", className: "" };
+    let answers = [];
+
+    function handleStudentSubmit(event) {
+      event.preventDefault();
+      student = {
+        name: document.getElementById("studentName").value.trim(),
+        school: document.getElementById("schoolName").value.trim(),
+        group: document.getElementById("studentGroup").value,
+        className: document.getElementById("studentClass").value
+      };
+      if (!student.name || !student.school) return;
+      document.getElementById("badgeName").textContent = student.name;
+      document.getElementById("badgeSchool").textContent = student.school;
+      document.getElementById("badgeGroup").textContent = student.group;
+      document.getElementById("studentEntrySection").style.display = "none";
+      document.getElementById("quizSection").style.display = "block";
+      loadUnit(document.getElementById("unitSelect").value);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function loadUnit(unit) {
+      currentUnit = Number(unit);
+      const data = quizData[currentUnit];
+      answers = data.questions.map(() => null);
+      document.getElementById("unitSelect").value = String(currentUnit);
+      const root = document.getElementById("quiz-container");
+      root.innerHTML = "";
+      data.questions.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "quiz-card";
+        const heading = document.createElement("div");
+        heading.className = "q-header";
+        heading.textContent = "வினா " + (index + 1);
+        const question = document.createElement("div");
+        question.className = "question";
+        question.innerHTML = item.q;
+        const options = document.createElement("div");
+        options.className = "options";
+        item.opt.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option-btn";
+          button.innerHTML = "<strong>" + String.fromCharCode(65 + optionIndex) + ".</strong>&nbsp; " + option;
+          button.addEventListener("click", () => chooseAnswer(index, optionIndex, options));
+          options.appendChild(button);
+        });
+        const feedback = document.createElement("p");
+        feedback.className = "answer-feedback";
+        feedback.id = "feedback-" + index;
+        card.append(heading, question, options, feedback);
+        root.appendChild(card);
+      });
+      updateScore();
+      if (window.MathJax?.typesetPromise) MathJax.typesetPromise([root]).catch(() => {});
+    }
+
+    function chooseAnswer(questionIndex, optionIndex, optionsElement) {
+      if (answers[questionIndex] !== null) return;
+      const question = quizData[currentUnit].questions[questionIndex];
+      const correctIndex = question.ans - 1;
+      answers[questionIndex] = optionIndex;
+      [...optionsElement.children].forEach((button, index) => {
+        button.disabled = true;
+        if (index === correctIndex) button.classList.add("correct");
+        if (index === optionIndex && optionIndex !== correctIndex) button.classList.add("incorrect");
+      });
+      const feedback = document.getElementById("feedback-" + questionIndex);
+      feedback.textContent = optionIndex === correctIndex ? "சரியான விடை! ✓" : "சரியான விடை: " + question.opt[correctIndex].replace(/<[^>]*>/g, "");
+      feedback.style.color = optionIndex === correctIndex ? "#166534" : "#991b1b";
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = quizData[currentUnit].questions.length;
+      const answered = answers.filter(value => value !== null).length;
+      const score = answers.reduce((sum, value, index) => sum + (value === quizData[currentUnit].questions[index].ans - 1 ? 1 : 0), 0);
+      document.getElementById("score").textContent = score;
+      document.getElementById("total-q").textContent = total;
+      document.getElementById("answered-count").textContent = answered;
+    }
+
+    function showReportModal() {
+      const data = quizData[currentUnit];
+      const total = data.questions.length;
+      const answered = answers.filter(value => value !== null).length;
+      const correct = answers.reduce((sum, value, index) => sum + (value === data.questions[index].ans - 1 ? 1 : 0), 0);
+      const wrong = answered - correct;
+      const percent = answered ? Math.round(correct / total * 100) : 0;
+      document.getElementById("reportUnitTitle").textContent = data.title;
+      document.getElementById("repName").textContent = student.name || "-";
+      document.getElementById("repExamId").textContent = "UNIT-" + currentUnit + "-" + Date.now().toString().slice(-6);
+      document.getElementById("repClassGroup").textContent = student.className + " · " + student.group;
+      document.getElementById("repSchool").textContent = student.school || "-";
+      document.getElementById("reportPct").textContent = percent + "%";
+      document.getElementById("reportGrade").textContent = answered === 0 ? "தொடங்கவில்லை" : percent >= 90 ? "மிகச் சிறப்பு" : percent >= 70 ? "நன்று" : percent >= 50 ? "மேம்படுத்தலாம்" : "தொடர்ந்து பயிற்சி செய்க";
+      document.getElementById("reportCorrect").textContent = correct;
+      document.getElementById("reportWrong").textContent = wrong;
+      document.getElementById("reportTotal").textContent = total;
+      const list = document.getElementById("qaSummaryList");
+      list.innerHTML = "";
+      data.questions.forEach((q, index) => {
+        const row = document.createElement("div");
+        row.className = "qa-item";
+        const selected = answers[index];
+        const selectedText = selected === null ? "பதிலளிக்கவில்லை" : q.opt[selected].replace(/<[^>]*>/g, "");
+        const correctText = q.opt[q.ans - 1].replace(/<[^>]*>/g, "");
+        row.innerHTML = '<div class="qa-item-q">வினா ' + (index + 1) + ': ' + q.q + '</div><div class="qa-item-ans"><span>உங்கள் விடை: ' + selectedText + '</span><span class="actual-correct-ans">சரியான விடை: ' + correctText + '</span></div>';
+        list.appendChild(row);
+      });
+      document.getElementById("reportModal").classList.add("active");
+      if (window.MathJax?.typesetPromise) MathJax.typesetPromise([list]).catch(() => {});
+    }
+
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.remove("active");
+    }
+
+    function printFullReport() {
+      window.print();
+    }
+
+    function resetQuiz() {
+      loadUnit(currentUnit);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextUnit() {
+      if (currentUnit >= 12) {
+        closeReportModal();
+        return;
+      }
+      closeReportModal();
+      document.getElementById("unitSelect").value = String(currentUnit + 1);
+      loadUnit(currentUnit + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startAsNewStudent() {
+      student = { name: "", school: "", group: "", className: "" };
+      document.getElementById("studentForm").reset();
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("studentEntrySection").style.display = "block";
+      closeReportModal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

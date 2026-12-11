@@ -142,6 +142,15 @@
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 
+    .clock-panel {
+      max-width: 620px; padding: 34px 24px; text-align: center;
+      border: 1px solid rgba(112,165,255,.24); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(24,39,65,.94), rgba(12,18,31,.92));
+      box-shadow: 0 22px 65px rgba(0,0,0,.22);
+    }
+    .live-time { font-size: clamp(2.8rem, 10vw, 5.4rem); line-height: 1.1; font-weight: 850; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--cyan); }
+    .live-date { margin-top: 12px; color: var(--text); font-size: 1.05rem; }
+    .clock-zone { display: inline-block; margin-top: 8px; color: var(--muted); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
     .tool-controls { display: grid; gap: 10px; margin-top: 17px; }
     .tool-controls input, .tool-controls select, .tool-controls textarea {
       width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line);
@@ -171,9 +180,9 @@
         <a href="#services">Explore</a>
         <a href="#projects">Projects</a>
         <a href="#tools">Tools</a>
-        <a href="#account">Account</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" href="#contact">Get in touch ↗</a>
+        <a href="#clock">Live Time</a>
+        <a href="#tools">Tools</a>
+        <a class="nav-cta" href="https://github.com/gowindasamy/GOWIND" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -184,12 +193,11 @@
         <div>
           <span class="eyebrow">A digital space by GOWIND</span>
           <h1>Build.<br><span class="gradient-text">Create.</span><br>Explore.</h1>
-          <p class="hero-copy">Welcome to GOWIND — a growing hub for digital projects, useful web tools, development experiments and gaming-related creations.</p>
+          <p class="hero-copy">Digital projects, useful tools and technology.</p>
           <div class="hero-actions">
             <a class="button primary" href="#services">Explore GOWIND <span aria-hidden="true">→</span></a>
             <a class="button" href="https://github.com/gowindasamy/GOWIND" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
           </div>
-          <p class="hero-note">Independent projects. Fresh ideas. Built step by step.</p>
         </div>
         <div class="orbit-card" aria-label="GOWIND digital projects illustration">
           <span class="orbit-label label-one">Web development</span>
@@ -203,9 +211,8 @@
     <section id="services">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">What you'll find</span>
-          <h2>One place. Multiple interests.</h2>
-          <p>Explore the different areas that make up the GOWIND project space.</p>
+          <span class="eyebrow">Explore</span>
+          <h2>GOWIND Projects</h2>
         </div>
         <div class="cards">
           <article class="card">
@@ -216,27 +223,17 @@
           <article class="card">
             <div class="card-icon" aria-hidden="true">✦</div>
             <h3>Online Tools</h3>
-            <p>A home for practical browser-based utilities and small productivity ideas.</p>
+            <p>Simple tools for everyday tasks.</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">▣</div>
             <h3>Gaming</h3>
-            <p>Gaming-related projects, community ideas and creative digital experiences.</p>
+            <p>Gaming projects and updates.</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">↗</div>
             <h3>Digital Projects</h3>
-            <p>New concepts and useful projects, developed and improved over time.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">◈</div>
-            <h3>Learning & Experiments</h3>
-            <p>Hands-on learning, coding experiments and notes from the build process.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">◎</div>
-            <h3>Community</h3>
-            <p>A starting point for updates, collaboration and future GOWIND releases.</p>
+            <p>Useful digital projects.</p>
           </article>
         </div>
       </div>
@@ -247,12 +244,10 @@
         <div class="section-heading">
           <span class="eyebrow">On GitHub</span>
           <h2>Made in the open.</h2>
-          <p>Follow the repository for source code, improvements and upcoming additions.</p>
         </div>
         <div class="project-panel">
           <div>
             <h3>GOWIND — Main Repository</h3>
-            <p>The central home for this website and future GOWIND projects. More project links will appear here as they are published.</p>
           </div>
           <a class="button primary" href="https://github.com/gowindasamy/GOWIND" target="_blank" rel="noopener noreferrer">Open repository ↗</a>
         </div>
@@ -304,59 +299,16 @@
       </div>
     </section>
 
-    <section id="account">
+    <section id="clock">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Account area</span>
-          <h2>Login & registration UI</h2>
-          <p>Account screens are prepared as a front-end preview. Secure account creation needs a backend and database before real passwords can be accepted.</p>
+          <span class="eyebrow">Live clock</span>
+          <h2>Current time</h2>
         </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">↪</div>
-            <h3>Login</h3>
-            <div class="tool-controls">
-              <input type="email" placeholder="Email address" aria-label="Login email" autocomplete="email">
-              <input type="password" placeholder="Password" aria-label="Login password" autocomplete="current-password">
-              <button class="button tool-button" type="button" id="loginPreview">Preview login</button>
-              <output class="tool-output" id="loginMessage" aria-live="polite">Demo only — no credentials are sent or stored.</output>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">＋</div>
-            <h3>Create account</h3>
-            <div class="tool-controls">
-              <input type="text" placeholder="Your name" aria-label="Your name" autocomplete="name">
-              <input type="email" placeholder="Email address" aria-label="Registration email" autocomplete="email">
-              <input type="password" placeholder="Create password" aria-label="Create password" autocomplete="new-password">
-              <button class="button tool-button" type="button" id="registerPreview">Preview registration</button>
-              <output class="tool-output" id="registerMessage" aria-live="polite">Demo only — no account is created.</output>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">▦</div>
-            <h3>Admin dashboard preview</h3>
-            <p>A sample layout for future site management. These are placeholder figures, not live user or order data.</p>
-            <div class="stats-grid">
-              <div><strong>—</strong><span>Users</span></div>
-              <div><strong>—</strong><span>Projects</span></div>
-              <div><strong>—</strong><span>Reports</span></div>
-            </div>
-            <p class="small-note">Admin access will require server-side authentication and role checks before this can manage anything.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container about-grid">
-        <div class="section-heading">
-          <span class="eyebrow">About GOWIND</span>
-          <h2>Curiosity turns into creation.</h2>
-        </div>
-        <div class="about-box">
-          <strong>A growing digital workspace</strong>
-          <p>GOWIND brings together interests in web development, online tools, gaming and technology. This website is the central landing page. It will grow as new projects are ready to share.</p>
+        <div class="clock-panel" role="timer" aria-live="off">
+          <div id="liveTime" class="live-time">--:--:--</div>
+          <div id="liveDate" class="live-date">Loading date…</div>
+          <span class="clock-zone">India Standard Time · IST</span>
         </div>
       </div>
     </section>
@@ -364,9 +316,7 @@
     <section id="contact">
       <div class="container">
         <div class="contact">
-          <span class="eyebrow">Stay connected</span>
-          <h2>Have an idea? Let's build.</h2>
-          <p>Visit the GOWIND GitHub repository to explore the code and follow future updates.</p>
+          <h2>GOWIND</h2>
           <a class="button primary" href="https://github.com/gowindasamy" target="_blank" rel="noopener noreferrer">Visit GitHub profile ↗</a>
         </div>
       </div>
@@ -398,6 +348,17 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
     const byId = (id) => document.getElementById(id);
+    const updateClock = () => {
+      const now = new Date();
+      byId("liveTime").textContent = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      }).format(now);
+      byId("liveDate").textContent = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric"
+      }).format(now);
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
     byId("calcRun").addEventListener("click", () => {
       const a = Number(byId("calcA").value), b = Number(byId("calcB").value), op = byId("calcOp").value;
       if (byId("calcA").value === "" || byId("calcB").value === "") { byId("calcResult").textContent = "Enter both numbers first."; return; }

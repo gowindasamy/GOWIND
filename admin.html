@@ -38,16 +38,14 @@
     <section class="panel" aria-labelledby="title">
       <span class="eyebrow">Restricted area</span>
       <h1 id="title">Admin Access</h1>
-      <p class="sub">Sign-in interface for GOWIND administrators.</p>
+      <p class="sub">Enter the administrator password to continue.</p>
       <form id="adminForm">
-        <label for="email">Admin email</label>
-        <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
         <button type="submit">Continue</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
-      <div class="notice"><strong>Setup required:</strong> Authentication is not connected yet. This page does not verify, transmit, or store credentials. A secure server-side login, session handling, and admin-role checks must be implemented before using it to protect real admin data.</div>
+      <div class="notice"><strong>Security:</strong> Password verification is not connected yet. Do not enter a real password here. A password placed in public HTML/JavaScript can be viewed by anyone. Secure server-side authentication is required before admin access can be enabled.</div>
     </section>
     <footer>© <span id="year"></span> GOWIND · Administrator portal</footer>
   </main>
@@ -55,7 +53,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("adminForm").addEventListener("submit", function(event) {
       event.preventDefault();
-      document.getElementById("status").textContent = "Admin authentication is not configured. No credentials were sent or saved.";
+      document.getElementById("status").textContent = "Admin authentication is not configured. No password was sent or saved.";
       document.getElementById("password").value = "";
     });
   </script>

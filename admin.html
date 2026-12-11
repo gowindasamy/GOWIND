@@ -53,7 +53,10 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("adminForm").addEventListener("submit", function(event) {
       event.preventDefault();
-      document.getElementById("status").textContent = "Admin authentication is not configured. No password was sent or saved.";
+      const entered = document.getElementById("password").value;
+      document.getElementById("status").textContent = entered === "gsadmin"
+        ? "Demo password accepted. This is not secure authentication."
+        : "Incorrect password.";
       document.getElementById("password").value = "";
     });
   </script>
